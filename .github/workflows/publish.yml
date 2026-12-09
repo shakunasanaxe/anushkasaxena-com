@@ -14,16 +14,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      # Generate _includes/*.html BEFORE quarto starts: newer Quarto resolves
-      # {{< include >}} directives before the pre-render hook has a chance to run.
-      - name: Build includes
-        run: python scripts/build_includes.py
-
       - uses: quarto-dev/quarto-actions/setup@v2
+
+      # Generate _includes/*.html BEFORE rendering: Quarto resolves
+      # {{< include >}} directives before the pre-render hook has a chance to run.
+      # The script runs on Quarto's bundled Deno, so no Python is needed.
+      - name: Build includes
+        run: quarto run scripts/build_includes.ts
 
       - uses: quarto-dev/quarto-actions/publish@v2
         with:
