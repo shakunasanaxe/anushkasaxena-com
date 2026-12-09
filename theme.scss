@@ -1,67 +1,88 @@
 /*-- scss:defaults --*/
 
-// Anushka Saxena palette — deep teal + warm gold + rich plum
-$teal: #1b4d4f;
-$teal-light: #26706e;
-$teal-dark: #0f3538;
-$gold: #c9953c;
-$gold-light: #e8c36a;
-$plum: #6b3a5d;
-$cream: #faf6f0;
+// Anushka Saxena — warm paper, deep aubergine ink, Takshashila magenta accent.
+// Layout language after Stripe Sessions: big light headlines, hairline rules, pill buttons.
+$paper: #F9F7F7;
+$ink: #22062E;
+$ink-2: #4A3A52;
+$rule: #DDD6D9;
+$magenta: #98006C;
+$magenta-dark: #74004F;
 
-$primary: $teal;
-$secondary: $gold;
-$body-bg: $cream;
-$body-color: #2a2a2a;
-$link-color: $teal-light;
-$link-hover-color: $gold;
+$primary: $ink;
+$secondary: $magenta;
+$body-bg: $paper;
+$body-color: $ink;
+$link-color: $magenta;
+$link-hover-color: $magenta-dark;
+$border-color: $rule;
 
-$font-family-sans-serif: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-$headings-font-family: "Cormorant Garamond", "Alice", Georgia, serif;
-$headings-font-weight: 700;
-$headings-color: $teal-dark;
+$font-family-sans-serif: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+// Litera sets paragraphs in a serif; keep the whole site in one sans family.
+$font-family-serif: $font-family-sans-serif;
+$font-family-base: $font-family-sans-serif;
+$headings-font-family: "Inter Tight", "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif;
+$headings-font-weight: 300;
+$headings-color: $ink;
 
-$navbar-bg: $teal-dark;
-$navbar-fg: #c0cec8;
-$navbar-hl: $gold-light;
+$navbar-bg: $paper;
+$navbar-fg: $ink;
+$navbar-hl: $magenta;
 
-$footer-bg: $teal-dark;
-$footer-fg: #c0cec8;
+$footer-bg: $paper;
+$footer-fg: $ink-2;
 
 /*-- scss:rules --*/
 
-@import url('https://fonts.googleapis.com/css2?family=Alice&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@200;300;400;500&display=swap');
 
-// Navbar: match original design — gold bottom border, serif brand
+// Navbar: paper bar, hairline underneath, tracker link as an ink pill (like Stripe's "Register")
 .navbar {
-  border-bottom: 3px solid $gold;
-  .navbar-brand {
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: #fff !important;
-    letter-spacing: 0.02em;
+  border-bottom: 1px solid $rule;
+  box-shadow: none;
+  padding-top: 10px;
+  padding-bottom: 10px;
+
+  .navbar-brand, .navbar-title {
+    font-family: "Inter Tight", sans-serif;
+    font-size: 1.15rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: $ink !important;
   }
   .nav-link {
-    font-family: "Alice", Georgia, serif;
-    font-size: 0.95rem;
-    padding: 8px 18px !important;
-    border-radius: 8px;
-    transition: all 0.3s ease;
-    &:hover { color: $gold-light !important; }
-    &.active { background: rgba(201,149,60,0.18); color: $gold-light !important; }
+    font-family: "Inter", sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: $ink !important;
+    padding: 8px 14px !important;
+    border-radius: 100px;
+    transition: color 0.2s ease, background 0.2s ease;
+    &:hover { color: $magenta !important; }
+    &.active { color: $magenta !important; background: transparent; }
   }
-  .aa-DetachedSearchButton { border-radius: 8px; }
+  .nav-item:has(a[href*="militarytracker"]) .nav-link {
+    background: $ink;
+    color: $paper !important;
+    padding: 10px 20px !important;
+    margin-left: 8px;
+    &:hover { background: $magenta; color: #fff !important; }
+    .menu-text::after { content: " \2197"; }
+  }
+  .navbar-toggler { border: 0; }
 }
 
-.navbar .quarto-navbar-tools .quarto-navigation-tool { color: #c0cec8; }
+.navbar .quarto-navbar-tools .quarto-navigation-tool { color: $ink; }
 
-// Footer
+// Footer: quiet, hairline on top
 .nav-footer {
-  border-top: 3px solid $gold;
-  font-family: "Alice", Georgia, serif;
-  a { color: $gold-light; }
-  a:hover { color: #fff; }
+  border-top: 1px solid $rule;
+  font-family: "Inter", sans-serif;
+  font-size: 0.85rem;
+  color: $ink-2;
+  padding: 28px 0;
+  a { color: $ink; text-decoration: none; }
+  a:hover { color: $magenta; }
 }
 
 // Kill default quarto title block padding clash on custom pages

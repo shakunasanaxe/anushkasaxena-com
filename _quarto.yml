@@ -1,7 +1,9 @@
 project:
   type: website
   output-dir: _site
-  pre-render: scripts/build_includes.py
+  # Generates _includes/*.html from data/*.json. Runs on Quarto's bundled Deno.
+  # (CI also runs it as its own step first — see .github/workflows/publish.yml.)
+  pre-render: scripts/build_includes.ts
   resources:
     - assets/
     - site.js
@@ -18,8 +20,8 @@ website:
     creator: "@SaxenaAnushka_"
     card-style: summary_large_image
   navbar:
-    background: "#0f3538"
-    foreground: "#c0cec8"
+    background: "#F9F7F7"
+    foreground: "#22062E"
     logo: false
     title: "Anushka Saxena"
     right:
@@ -33,12 +35,16 @@ website:
         href: talks.qmd
       - text: "Scholar & Contact"
         href: scholar.qmd
+      - text: "21PC Military Tracker"
+        href: https://21partycongress-militarytracker.anushkasaxena.com
+        target: _blank
     search: true
   page-footer:
-    background: "#0f3538"
-    center: |
-      [Home](index.html) · [Publications](publications.html) · [Media](media.html) · [Talks](talks.html) · [Scholar & Contact](scholar.html) · [Eye on China newsletter](https://eyeonchina.substack.com)<br>
-      © 2026 Anushka Saxena. All rights reserved.
+    background: "#F9F7F7"
+    left: |
+      © 2026 Anushka Saxena
+    right: |
+      [Publications](publications.html) · [Media](media.html) · [Talks](talks.html) · [Scholar & Contact](scholar.html) · [21PC Military Tracker](https://21partycongress-militarytracker.anushkasaxena.com) · [Eye on China](https://eyeonchina.substack.com)
   # To enable analytics, create a free account at plausible.io or goatcounter.com,
   # then uncomment and fill in below (or use google-analytics: "G-XXXXXXX"):
   # google-analytics: ""

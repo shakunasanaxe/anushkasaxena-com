@@ -21,6 +21,6 @@ quarto publish gh-pages --no-render
 ```
 
 Numbering, homepage counts, and the "Recent Work" section update automatically
-(`scripts/build_includes.py` runs as a pre-render hook).
+(`scripts/build_includes.ts` runs as a pre-render hook on Quarto's bundled Deno — no Python needed).
 
 The site is served by GitHub Pages from the `gh-pages` branch; `main` holds the source.
